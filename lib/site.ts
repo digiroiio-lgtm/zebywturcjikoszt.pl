@@ -200,13 +200,13 @@ export const pages: Record<string, PageContent> = {
     ctaLabel: "Zapytaj o zakres wyceny koron", ctaEvent: "zirconia_crown_cta"
   },
   implanty: {
-    lastUpdated: "2026-11-04",
+    lastUpdated: "2026-12-21",
     slug: "implanty",
-    title: "Implanty zębów w Turcji: cena i co obejmuje wycena",
-    description: "Porównaj oferty implantów w Turcji według zakresu: implant, łącznik, korona, diagnostyka, liczba wizyt i opieka po powrocie.",
-    eyebrow: "Leczenie implantologiczne", h1: "Ile kosztuje implant jednego zęba w Turcji?",
+    title: `Implanty zębów w Turcji: cena 2026 od ${formatEur(priceById("aiser").eur)}, cennik i zakres`,
+    description: `Implanty w Turcji: cena implantu Aiser lub Medentika ${formatEur(priceById("aiser").eur)}, Straumann ${formatEur(priceById("straumann").eur)}. Co obejmuje wycena: łącznik, korona, diagnostyka i wizyty.`,
+    eyebrow: "Leczenie implantologiczne", h1: "Implanty zębów w Turcji: cena i co obejmuje wycena",
     lead: "Dwie oferty implantów mogą obejmować różne elementy. Rozpisz każdą na te same pozycje, zanim porównasz kwoty.",
-    answer: "Plan implantologiczny powinien wynikać z badania, obrazowania i oceny ogólnego stanu zdrowia. Cenę można rzetelnie ocenić dopiero wtedy, gdy wiadomo, jaki system implantów, odbudowę i zabiegi obejmuje plan.",
+    answer: `W cenniku kliniki implant Aiser lub Medentika kosztuje ${formatEur(priceById("aiser").eur)}, a Straumann ${formatEur(priceById("straumann").eur)}. To cena samego implantu: łącznik, korona i diagnostyka mogą być liczone osobno. Pełną cenę poznasz z planu lekarza po badaniu i obrazowaniu.`,
     schemaType: "MedicalWebPage",
     sections: [
       { title: "Porównanie ofert implantologicznych krok po kroku", table: { headers: ["Pozycja","Co sprawdzić w ofercie na jeden ząb"], rows: [["Implant","Sprawdź, czy cena dotyczy samego implantu i czy oferta wymienia jego markę i model."],["Łącznik (abutment)","Ustal, czy jest wliczony w cenę, wyceniony osobno czy jeszcze nieokreślony."],["Korona na implancie","Sprawdź materiał, cenę i to, czy oferta obejmuje pracę tymczasową."],["Badania i dodatkowe wizyty","Zapisz koszty poza wyceną i sprawdź, ile pobytów przewiduje plan."]] } },
@@ -221,6 +221,7 @@ export const pages: Record<string, PageContent> = {
     ],
     faq: [
       { question: "Ile kosztuje implant zęba w Turcji?", answer: `Implant Aiser lub Medentika: ${formatEur(450)} (około ${formatPln(450)}); implant Straumann: ${formatEur(900)} (około ${formatPln(900)}). Cennik nie potwierdza automatycznie włączenia korony, łącznika, diagnostyki ani dodatkowych zabiegów; pełny zakres określa indywidualna wycena.` },
+      { question: "Ile kosztuje implant z koroną w Turcji?", answer: `Sumę policzysz z pozycji cennika: implant Aiser ${formatEur(priceById("aiser").eur)} plus korona cyrkonowa ${formatEur(priceById("zirconia-crown").eur)} to ${formatEur(priceById("aiser").eur + priceById("zirconia-crown").eur)}. Łącznik, diagnostyka i zabiegi dodatkowe (np. odbudowa kości) zależą od planu i mogą zwiększyć koszt.` },
       { question: "Czy implanty wymagają dwóch wyjazdów?", answer: "Nie da się tego potwierdzić bez planu leczenia. Liczba etapów i wizyt zależy od sytuacji klinicznej oraz rodzaju odbudowy." },
       { question: "Czy każdy może mieć implant?", answer: "Nie. Kwalifikację przeprowadza lekarz po ocenie stanu jamy ustnej, warunków anatomicznych, zdrowia ogólnego i czynników ryzyka." }
     ],
@@ -230,9 +231,9 @@ export const pages: Record<string, PageContent> = {
   licowki: {
     lastUpdated: PRICING_UPDATED_ISO_DATE,
     slug: "licowki",
-    title: "Licówki w Turcji – cena, planowanie i świadomy wybór",
-    description: "Licówki w Turcji: czym są, kiedy bywają rozważane, jak ocenić plan estetyczny, licówki a korony i od czego zależy indywidualna cena.",
-    eyebrow: "Stomatologia estetyczna", h1: "Licówki w Turcji",
+    title: `Licówki w Turcji: cena 2026, licówka kompozytowa ${formatEur(priceById("composite-veneer").eur)}`,
+    description: `Licówki w Turcji: cena licówki kompozytowej ${formatEur(priceById("composite-veneer").eur)}, E-max ${formatEur(priceById("emax").eur)}. Licówki a korony, kwalifikacja, przygotowanie zębów i pytania przed leczeniem.`,
+    eyebrow: "Stomatologia estetyczna", h1: "Licówki w Turcji: cena i kwalifikacja",
     lead: "Licówki mogą zmieniać wygląd przedniej powierzchni zębów. Decyzja powinna uwzględniać stan szkliwa, zgryz, zdrowie dziąseł i rozwiązania mniej inwazyjne.",
     answer: "Licówki nie są uniwersalnym sposobem na każdy problem estetyczny. Przed leczeniem potrzebna jest diagnoza, omówienie zakresu preparacji zębów, materiału oraz oczekiwanego efektu.",
     schemaType: "MedicalWebPage",
@@ -343,8 +344,8 @@ export const pages: Record<string, PageContent> = {
     ctaLabel: "Poproś o wstępną ocenę", ctaEvent: "opinie_cta"
   },
   "przed-i-po": {
-    lastUpdated: "2026-10-17",
-    slug: "przed-i-po", title: "Zęby w Turcji przed i po – jak oceniać efekty leczenia",
+    lastUpdated: "2026-12-21",
+    slug: "przed-i-po", title: "Zęby w Turcji przed i po: zdjęcia pacjentów i ocena efektów",
     description: "Zęby w Turcji przed i po: jak odpowiedzialnie oceniać zdjęcia, czego nie pokazują i o co zapytać, zanim zdecydujesz się na leczenie w Antalyi.",
     eyebrow: "Efekty leczenia", h1: "Zęby w Turcji przed i po",
     lead: "Zdjęcia mogą pokazać zmianę estetyczną, ale nie pokazują pełnej diagnozy, funkcji zgryzu, trwałości ani przebiegu leczenia.",
@@ -362,6 +363,7 @@ export const pages: Record<string, PageContent> = {
     ],
     faq: [
       { question: "Dlaczego nie podajecie rodzaju leczenia pod zdjęciami?", answer: "Same zdjęcia nie dostarczają wystarczających informacji, by rzetelnie podać diagnozę, metodę, liczbę odbudowanych zębów lub czas leczenia. Nie uzupełniamy tych informacji domysłami." },
+      { question: "Skąd pochodzą zdjęcia przed i po w galerii?", answer: "Zdjęcia pochodzą z profilu kliniki Akdeniz Dental w Antalyi na Instagramie. Operator serwisu potwierdził, że pokazują pacjentów kliniki, którzy zgodzili się na ich publikację. Pod zdjęciami nie dopisujemy diagnozy ani metody, jeśli nie możemy ich potwierdzić w dokumentacji." },
       { question: "Czy zdjęcie wystarczy do wyboru kliniki?", answer: "Nie. Powinno być tylko jednym z elementów oceny obok kwalifikacji lekarzy, planu leczenia, dokumentacji i opieki po zabiegu." }
     ],
     ctaLabel: "Poproś o wstępną ocenę", ctaText: "Zapytaj o możliwości leczenia w Twoim przypadku", ctaEvent: "before_after_hero_cta", ctaHref: "/kontakt?lead_source=OGZ-PL&cta_location=before_after_hero&page_path=%2Fprzed-i-po"
@@ -474,6 +476,7 @@ export const pages: Record<string, PageContent> = {
     ],
     faq: [
       { question: "Czy serwis jest niezależną porównywarką klinik?", answer: "Nie. Serwis ma cel komercyjny. Serwis prowadzi spółka DENT AKDENİZ AĞIZ VE DİŞ SAĞLIĞI HİZMETLERİ LİMİTED ŞİRKETİ, która prowadzi także klinikę Akdeniz Dental w Antalyi. Nie jest więc neutralnym rankingiem." },
+      { question: "Jak wybrać klinikę w Turcji w 5 krokach?", answer: "1) Sprawdź pełną nazwę i adres podmiotu. 2) Poznaj lekarza i zweryfikuj jego uprawnienia. 3) Poproś o pisemny plan z alternatywami. 4) Porównaj zakres ceny, a nie tylko kwotę. 5) Ustal na piśmie opiekę i kontrole po powrocie do Polski." },
       { question: "Czy same opinie w Google wystarczą?", answer: "Nie. Mogą pomóc w ocenie kliniki, ale sprawdź też lekarza, plan leczenia, dokumentację i zasady opieki po powrocie." },
       { question: "Kiedy wpłacić zaliczkę?", answer: "Dopiero po poznaniu podmiotu, warunków płatności, zasad zwrotu oraz zakresu wstępnej oferty. Dane te powinny być dostępne na piśmie." },
       { question: "Czy warto jechać do Turcji zrobić sobie zęby?", answer: "Zależy od planu leczenia, stanu zdrowia i możliwości kontroli po powrocie. Wyjazd ma sens, gdy lekarz, zakres ceny i opieka po leczeniu są potwierdzone na piśmie, a decyzja nie opiera się tylko na cenie." },
@@ -485,7 +488,7 @@ export const pages: Record<string, PageContent> = {
       { question: "Czy klinika powinna mieć obsługę po polsku?", answer: "To nie jest wymóg, ale ułatwia komunikację. Ustal na piśmie, kto i w jakim języku prowadzi kontakt przed wyjazdem, na miejscu i po powrocie oraz w jakim języku będą plan leczenia, zgoda i umowa." }
     ],
     sources: [{ label: "UOKiK: Zadatek czy zaliczka? Porady UOKiK", href: "https://archiwum.uokik.gov.pl/aktualnosci.php?news_id=11145" }, nhsAbroad],
-    lastUpdated: "2026-10-17",
+    lastUpdated: "2026-12-21",
     ctaLabel: "Poproś o wstępną ocenę", ctaEvent: "jak_wybrac_klinike_cta"
   },
   "o-nas": {

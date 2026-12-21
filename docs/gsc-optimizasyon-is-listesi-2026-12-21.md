@@ -54,3 +54,18 @@ Kaynak: Search Console dışa aktarımları (Son 24 saat, 7 gün, 28 gün, 3 ay)
 | "zęby w turcji koszt/cena" poz. | 25–35 | ≤ 15 |
 | /koszt haftalık gösterim | 9 | 50+ |
 | Toplam haftalık tık ("turek" hariç) | ~2 | 8+ |
+
+## Durum (21.12.2026)
+
+| # | Durum |
+|---|---|
+| 1–3 | Yapıldı (/koszt, bütçe rehberi, /opinie başlık/H1/kısa cevap) |
+| 4 | Yapıldı: /przed-i-po başlığı + galeri kaynağı SSS |
+| 5 | Zaten yerinde: ana sayfa başlığı/H1 ana sorguyla eşleşiyor, önemli sayfalara 5–13 iç link var |
+| 6 | Yapıldı: /implanty başlık, H1, fiyatlı kısa cevap, "implant z koroną" SSS |
+| 7 | Kısmen: /licowki yalnızca başlık, açıklama, H1. Sayfa tıbbi incelemeli; metin değişikliği için önce inceleyen hekimin (Mustafa Akça) yeni metni onaylaması gerekir |
+| 8 | Yapıldı: /jak-wybrac-klinike'ye "5 adımda" SSS |
+| 9 | Zaten yapılmış (PR #128): iç linkler parametresiz, canonical temiz URL. GSC'deki eski parametreli URL'ler zamanla düşer |
+| 10 | Açık: PageSpeed masaüstü ölçümü site sahibinde |
+| 11 | Zaten yerinde (iç linkler); /korony-cyrkonowe başlığında fiyat var |
+| 12–14 | Site sahibinin işi (GSC filtresi, backlink, 4 hafta sonra yeni dışa aktarım) |
