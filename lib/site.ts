@@ -63,18 +63,18 @@ const googleProfile = clinicProfiles.find((profile) => profile.key === "google-m
 
 export const pages: Record<string, PageContent> = {
   koszt: {
-    lastUpdated: "2026-11-04",
+    lastUpdated: "2026-12-21",
     slug: "koszt",
-    title: "Ile kosztuje leczenie zębów w Turcji? Ceny i koszty wyjazdu",
-    description: "Policz całkowity koszt leczenia zębów w Turcji: oferta kliniki, wszystkie wizyty, transport, noclegi i opieka po powrocie.",
+    title: "Zęby w Turcji: cena i koszt 2026, cennik kliniki w EUR i PLN",
+    description: "Ile kosztują zęby w Turcji? Cennik kliniki w Antalyi: korony, licówki, implanty i leczenie kanałowe w EUR i PLN oraz co doliczyć do ceny leczenia.",
     eyebrow: "Koszt leczenia",
-    h1: "Ile kosztuje leczenie zębów w Turcji?",
+    h1: "Zęby w Turcji: cena i koszt leczenia w 2026",
     lead: "Zacznij od pisemnej oferty kliniki. Osobno policz każdy wyjazd i wydatki po powrocie. Cennik Akdeniz Dental na tej stronie jest przykładem stawek jednej kliniki.",
-    answerTitle: "Ile kosztuje leczenie zębów w Turcji?",
-    answer: "Całkowity budżet obejmuje pisemną wycenę leczenia, koszt wszystkich pobytów i wydatki po powrocie. Porównuj oferty o tym samym zakresie i osobno zaznacz koszty, których klinika jeszcze nie potwierdziła.",
+    answerTitle: "Ile kosztują zęby w Turcji?",
+    answer: `W cenniku Akdeniz Dental korona cyrkonowa kosztuje ${formatEur(priceById("zirconia-crown").eur)}, licówka kompozytowa ${formatEur(priceById("composite-veneer").eur)}, a implant Aiser ${formatEur(priceById("aiser").eur)}. Koszt całego leczenia zależy od planu lekarza; do ceny doliczasz podróż, nocleg i kontrole po powrocie.`,
     schemaType: "MedicalWebPage",
     sections: [
-      { title: "Budżet całego wyjazdu w trzech częściach", table: { headers: ["Część budżetu","Co uwzględnić"], rows: [["Leczenie","Pozycje z pisemnej wyceny oraz możliwe dopłaty po badaniu."],["Podróż i nocleg","Lot, noclegi i transfer na każdą wizytę. Odejmij pozycje wliczone w ofertę."],["Druga wizyta","Osobno policz drugi lot i pobyt, jeśli plan przewiduje powrót do kliniki."],["Opieka po powrocie","Ustal miejsce kontroli oraz odpowiedzialność za koszty dodatkowej wizyty."]] } },
+      { title: "Co doliczyć do ceny leczenia", paragraphs: ["Ta strona dotyczy cen leczenia. Szczegółowy budżet lotów, noclegów, transferów i drugiego pobytu opisujemy w poradniku o budżecie wyjazdu (link w źródłach na dole strony)."], table: { headers: ["Część budżetu","Co uwzględnić"], rows: [["Leczenie","Pozycje z pisemnej wyceny oraz możliwe dopłaty po badaniu."],["Podróż i nocleg","Lot, noclegi i transfer na każdą wizytę. Odejmij pozycje wliczone w ofertę."],["Druga wizyta","Osobno policz drugi lot i pobyt, jeśli plan przewiduje powrót do kliniki."],["Opieka po powrocie","Ustal miejsce kontroli oraz odpowiedzialność za koszty dodatkowej wizyty."]] } },
       { title: "Koszt: jeden ząb, kilka koron, implant, cała szczęka", paragraphs: ["Każdy z tych przypadków liczy się inaczej. Poniżej wskazujemy pozycję cennika i to, co trzeba doliczyć; sum nie podajemy tam, gdzie zależą od planu lekarza."], table: { headers: ["Potrzeba", "Pozycja cennika (EUR)", "Co zwykle trzeba doliczyć"], rows: [
         ["Jeden ząb (korona)", `korona cyrkonowa ${formatEur(priceById("zirconia-crown").eur)}`, "leczenie kanałowe, wkład lub odbudowa zęba, jeśli plan je przewiduje"],
         ["Kilka koron", `cena jednej korony × liczba zębów`, "etap przygotowania zębów i ewentualne leczenie dodatkowe"],
@@ -160,6 +160,7 @@ export const pages: Record<string, PageContent> = {
       { label: "American Dental Association: korony zębowe", href: "https://www.mouthhealthy.org/all-topics-a-z/crowns" },
       { label: "Wikipedia: Dental implant (implant zębowy)", href: "https://en.wikipedia.org/wiki/Dental_implant" },
       { label: "Dane cennika kliniki (CSV i JSON) z datą i kursem", href: "/dane/cennik-kliniki" },
+      { label: "Budżet wyjazdu na leczenie zębów do Turcji: loty, nocleg, transfery", href: "/poradniki/calkowity-koszt-wyjazdu" },
       { label: "Wikipedia: Crown (dentistry) (korona zębowa)", href: "https://en.wikipedia.org/wiki/Crown_%28dentistry%29" },
       { label: "Survival rates of axial and tilted implants in the rehabilitation of edentulous jaws using the All-on-four™ concept: A systematic review (PMC)", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8061444/" }
     ],
@@ -310,9 +311,9 @@ export const pages: Record<string, PageContent> = {
     ctaLabel: "Zapytaj o kwalifikację do All-on-4", ctaEvent: "all_on_4_cta"
   },
   opinie: {
-    slug: "opinie", title: `Akdeniz Dental Clinic Antalya: opinie (Google ${googleProfile.rating}/5, ${googleProfile.reviewCount} ocen)`,
+    slug: "opinie", title: `Akdeniz Dental Clinic opinie: Google ${googleProfile.rating}/5 (${googleProfile.reviewCount} ocen), po polsku`,
     description: `Opinie o Akdeniz Dental Clinic w Antalyi: Google ${googleProfile.rating}/5 (${googleProfile.reviewCount} ocen), Trustpilot ${trustpilotProfile.rating}/5. Opinie po polsku, jak je sprawdzić i bezpłatna wstępna wycena.`,
-    eyebrow: "Opinie i doświadczenia", h1: "Zęby w Turcji: jak oceniać opinie",
+    eyebrow: "Opinie i doświadczenia", h1: "Akdeniz Dental Clinic Antalya: opinie pacjentów",
     lead: "Opinie pomagają poznać organizację wyjazdu i komunikację, ale nie potwierdzają kwalifikacji medycznej ani jakości leczenia w Twoim przypadku.",
     answerTitle: "Jak czytać opinie o klinice?",
     answer: "Nie prowadzimy forum ani nie publikujemy opinii, których autentyczności nie możemy potwierdzić. Na tej stronie pokazujemy, jak weryfikować doświadczenia pacjentów i które informacje sprawdzić niezależnie przed wyborem kliniki.",
@@ -338,7 +339,7 @@ export const pages: Record<string, PageContent> = {
       { question: "Jakie są opinie o Akdeniz Dental w Antalyi?", answer: `Na Trustpilot klinika Akdeniz Dental ma ocenę ${trustpilotProfile.rating}/5 (${trustpilotProfile.reviewCount} opinii), a w Mapach Google ${googleProfile.rating}/5 (${googleProfile.reviewCount} opinii), według odczytu z ${RATINGS_CHECKED_DATE}. Oceny zmieniają się w czasie i pochodzą od użytkowników tych platform. Operator serwisu prowadzi tę klinikę, więc sprawdź profile samodzielnie.` }
     ],
     sources: [{ label: "UOKiK: fałszywe opinie (Fake opinions? Stop!)", href: "https://uokik.gov.pl/en/fake-opinions-stop" }, { label: "Trustpilot: profil Akdeniz Dental Clinic (odczyt operatora)", href: trustpilotProfile.href }, { label: "Mapy Google: Antalya Akdeniz Dental Clinic (odczyt operatora)", href: googleProfile.href }],
-    lastUpdated: "2026-10-27",
+    lastUpdated: "2026-12-21",
     ctaLabel: "Poproś o wstępną ocenę", ctaEvent: "opinie_cta"
   },
   "przed-i-po": {
