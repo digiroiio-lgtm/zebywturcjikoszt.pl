@@ -22,6 +22,7 @@ import { AntalyaJourneyImages } from "./context-images";
 import { TrustPanel } from "./trust-panel";
 import { PriceList } from "./price-list";
 import { TreatmentWhatsappCta } from "./treatment-whatsapp-cta";
+import { TrustLeadCta } from "./trust-lead-cta";
 import { ClinicProfiles } from "./clinic-profiles";
 import { CLINIC_ID } from "@/lib/clinic-profiles";
 import { PolishReviewsSection } from "./polish-reviews-section";
@@ -110,7 +111,8 @@ const contextualLinks: Record<string, { href: string; label: string; text: strin
     { href: "/poradniki/calkowity-koszt-wyjazdu", label: "Budżet całego wyjazdu", text: "Policz leczenie, podróż, noclegi, kontrole i możliwy drugi pobyt." },
     { href: "/antalya", label: "Zęby w Turcji w Antalyi", text: "Plan wizyt, godziny kliniki i to, co ustalić przed wyjazdem." },
     { href: "/poradniki/pakiety-leczenia-zebow", label: "Pakiety leczenia", text: "Co sprawdzić w pakiecie: zakres ceny, wyłączenia, hotel i transfery." },
-    { href: "/poradniki/licowki-czy-korony", label: "Licówki czy korony", text: "Jak wybrać odbudowę i co wpływa na cenę." }
+    { href: "/poradniki/licowki-czy-korony", label: "Licówki czy korony", text: "Jak wybrać odbudowę i co wpływa na cenę." },
+    { href: "/opinie", label: "Jak oceniać opinie", text: "Oceny kliniki z datą odczytu i zasady czytania opinii pacjentów." }
   ],
   implanty: [
     { href: "/korony-cyrkonowe", label: "Korony cyrkonowe", text: "Cena 150 EUR, zakres i przykładowe sumy w EUR i PLN." },
@@ -147,7 +149,8 @@ const contextualLinks: Record<string, { href: string; label: string; text: strin
     { href: "/jak-wybrac-klinike", label: "Jak wybrać klinikę", text: "Sprawdź także lekarza i plan leczenia." },
     { href: "/opinie", label: "Jak oceniać opinie", text: "Odróżnij relację pacjenta od materiału reklamowego." },
     { href: "/koszt", label: "Cennik i zasady wyceny", text: "Ceny pozycji w EUR i to, czego cena nie obejmuje." },
-    { href: "/implanty", label: "Implanty", text: "Co obejmuje cena implantu i jak wygląda pełny plan leczenia." }
+    { href: "/implanty", label: "Implanty", text: "Co obejmuje cena implantu i jak wygląda pełny plan leczenia." },
+    { href: "/poradniki/licowki-czy-korony", label: "Licówki czy korony", text: "Jak czytać zdjęcia: różnice w zakresie odbudowy i przygotowaniu zębów." }
   ],
   kontakt: [
     { href: "/koszt", label: "Cennik i zasady wyceny", text: "Ceny pozycji w EUR i to, czego cena nie obejmuje." },
@@ -159,7 +162,10 @@ const contextualLinks: Record<string, { href: string; label: string; text: strin
     { href: "/koszt", label: "Koszt całego wyjazdu", text: "Uwzględnij leczenie, podróż, pobyt i możliwe korekty." },
     { href: "/jak-wybrac-klinike", label: "Wybór kliniki", text: "Sprawdź placówkę i odpowiedzialność przed rezerwacją lotu." },
     { href: "/implanty", label: "Implanty", text: "Zobacz, dlaczego leczenie może wymagać więcej niż jednego pobytu." },
-    { href: "/poradniki/tureckie-zeby", label: "Tureckie zęby", text: "Sprawdź, jakie problemy opisują stomatolodzy i jak ocenić ryzyko." }
+    { href: "/poradniki/tureckie-zeby", label: "Tureckie zęby", text: "Sprawdź, jakie problemy opisują stomatolodzy i jak ocenić ryzyko." },
+    { href: "/poradniki/calkowity-koszt-wyjazdu", label: "Budżet całego wyjazdu", text: "Leczenie, podróż, noclegi, kontrole i możliwy drugi pobyt." },
+    { href: "/poradniki/pakiety-leczenia-zebow", label: "Pakiety leczenia", text: "Co sprawdzić w ofercie: zakres ceny, hotel, transfery i wyłączenia." },
+    { href: "/poradniki/opieka-po-leczeniu", label: "Opieka po leczeniu", text: "Dokumentacja, kontrole i kontakt po powrocie do Polski." }
   ],
   "jak-wybrac-klinike": [
     { href: "/uk", label: "Dla Polaków w UK", text: "Co jest inne, gdy mieszkasz w Wielkiej Brytanii." },
@@ -222,15 +228,21 @@ export function PageTemplate({ page, formEnabled, guide = false, section }: { pa
           <div className="article-main">
             {page.slug === "koszt" && <p className="page-updated"><strong>Ostatnia aktualizacja:</strong> {new Date(`${review.lastUpdated}T00:00:00Z`).toLocaleDateString("pl-PL", { timeZone: "UTC" })}</p>}
             <section className="direct-answer" aria-labelledby="direct-answer-title"><p className="mini-label">Krótka odpowiedź</p><h2 id="direct-answer-title">{page.answerTitle ?? `Krótko: ${page.h1}`}</h2><p>{page.slug === "kontakt" && formEnabled ? "Opisz krótko, czego potrzebujesz. Po otrzymaniu zapytania możemy wskazać, jakie informacje są potrzebne do wstępnej oceny. Plan leczenia ustala lekarz po badaniu." : page.answer}</p></section>
+            {page.slug === "koszt" && <PriceList slug={page.slug} />}
+            {page.slug === "koszt" && <p><Link className="text-link" href="/implanty">Sprawdź cenę implantu, łącznika i korony</Link></p>}
+            {page.slug === "implanty" && <p><Link className="text-link" href="/koszt">Policz koszt leczenia i wszystkich wyjazdów</Link> · <Link className="text-link" href="/cala-szczeka">Porównaj opcje odbudowy całej szczęki</Link></p>}
             <DirectAnswerVisual slug={page.slug} />
-            <PriceList slug={page.slug} />
+            {page.slug !== "koszt" && <PriceList slug={page.slug} />}
             {(pricesForPage(page.slug).length > 0 || page.slug === "uk/ceny-leczenia-zebow-w-turcji-w-funtach") && <ExitIntentOffer slug={page.slug} leadSource={"OGZ-PL"} />}
             {(page.slug === "o-nas" || ["polityka-prywatnosci", "regulamin", "reklamacje", "cookies"].includes(page.slug)) && <OperatorDetails />}
+            {page.slug === "reklamacje" && <TrustLeadCta location="reklamacje_page" title="Masz pytania przed leczeniem?" text="Jeśli dopiero planujesz leczenie i chcesz wiedzieć, jak wygląda opieka i kontakt z kliniką, napisz do nas po polsku." />}
             {page.slug === "kontakt" && <OperatorDetails showContact={false} />}
             {page.slug === "kontakt" && <OpeningHours />}
             {page.slug === "dokumenty-i-licencje" && <CredentialList credentials={clinicCredentials} />}
+            {page.slug === "dokumenty-i-licencje" && <TrustLeadCta location="credentials_after_list" title="Dokumenty sprawdzone. Co dalej?" text="Zapytaj o wstępną wycenę leczenia w klinice, której wpis rejestrowy widzisz powyżej. Kontakt po polsku, bez zobowiązań." />}
             {(page.slug === "opinie" || page.slug === "jak-wybrac-klinike") && <ClinicProfiles />}
             {page.slug === "opinie" && <PolishReviewsSection embedded />}
+            {page.slug === "opinie" && <TrustLeadCta location="opinie_after_reviews" title="Sprawdziłeś opinie? Zapytaj o swój plan" text="Opisz po polsku, czego potrzebujesz. Odpowiemy z wstępną wyceną i kolejnymi krokami; ostateczny plan ustala lekarz po badaniu." />}
             {guide && <GuidePrices slug={page.slug} />}
             {page.slug === "uk/ceny-leczenia-zebow-w-turcji-w-funtach" && <GbpPrices />}
             <TreatmentCostScope slug={page.slug} />

@@ -19,7 +19,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || FALLBACK_SI
 export const PUBLISHED_ISO_DATE = "2026-09-18";
 export const UPDATED_ISO_DATE = "2026-09-19";
 /** Date of the last change to the home page text itself (hero copy, sections); feeds its sitemap lastmod. */
-export const HOME_UPDATED_ISO_DATE = "2026-10-17";
+export const HOME_UPDATED_ISO_DATE = "2026-11-01";
 export const PUBLISHED_DATE = "18 września 2026";
 export const UPDATED_DATE = "19 września 2026";
 
@@ -43,10 +43,12 @@ export type PageContent = {
   sections: ContentSection[];
   faq?: { question: string; answer: string }[];
   sources?: { label: string; href: string }[];
+  /** On the form page it is the button label. On every other page it only switches the hero button on and is never shown. */
   ctaLabel?: string;
-  /** Text of the two on-page assessment buttons (hero and closing); defaults to "Poproś o wstępną wycenę". Separate from ctaLabel, which only labels the form page. */
+  /** Text of the two on-page assessment buttons (hero and closing); defaults to PRIMARY_CTA ("Otrzymaj bezpłatną wycenę"). */
   ctaText?: string;
   ctaEvent?: string;
+  /** Overrides the hero button destination only. Always set ctaText with it so the label names the new destination (scripts/verify-cta.mjs enforces this). */
   ctaHref?: string;
   schemaType?: "MedicalWebPage" | "WebPage" | "ContactPage";
   noindex?: boolean;
@@ -61,17 +63,18 @@ const googleProfile = clinicProfiles.find((profile) => profile.key === "google-m
 
 export const pages: Record<string, PageContent> = {
   koszt: {
-    lastUpdated: "2026-10-29",
+    lastUpdated: "2026-12-21",
     slug: "koszt",
-    title: "Zęby w Turcji – ceny i koszty leczenia",
-    description: `Zęby w Turcji cena i koszt zrobienia zębów: cennik ${priceItems.length} zabiegów w EUR i PLN (implanty, korony, licówki), z datą i kursem. Aktualizacja: 30.09.2026.`,
+    title: "Zęby w Turcji: cena i koszt 2026, cennik kliniki w EUR i PLN",
+    description: "Ile kosztują zęby w Turcji? Cennik kliniki w Antalyi: korony, licówki, implanty i leczenie kanałowe w EUR i PLN oraz co doliczyć do ceny leczenia.",
     eyebrow: "Koszt leczenia",
-    h1: "Ile kosztuje zrobienie zębów w Turcji?",
-    lead: "Cena zależy od diagnozy, liczby leczonych zębów, rodzaju odbudowy, materiałów i etapów terapii. Rzetelna wycena powinna opierać się na dokumentacji i jasno określać zakres.",
-    answerTitle: "Ile kosztuje leczenie zębów w Turcji?",
-    answer: `Ceny podajemy w EUR i orientacyjnie w PLN (1 EUR = 4,37 PLN z 30.09.2026). Korona cyrkonowa kosztuje ${formatEur(priceById("zirconia-crown").eur)}, implant Aiser lub Medentika ${formatEur(priceById("aiser").eur)}, Straumann ${formatEur(priceById("straumann").eur)}. To ceny pozycji cennika, a nie całego leczenia.`,
+    h1: "Zęby w Turcji: cena i koszt leczenia w 2026",
+    lead: "Zacznij od pisemnej oferty kliniki. Osobno policz każdy wyjazd i wydatki po powrocie. Cennik Akdeniz Dental na tej stronie jest przykładem stawek jednej kliniki.",
+    answerTitle: "Ile kosztują zęby w Turcji?",
+    answer: `W cenniku Akdeniz Dental korona cyrkonowa kosztuje ${formatEur(priceById("zirconia-crown").eur)}, licówka kompozytowa ${formatEur(priceById("composite-veneer").eur)}, a implant Aiser ${formatEur(priceById("aiser").eur)}. Koszt całego leczenia zależy od planu lekarza; do ceny doliczasz podróż, nocleg i kontrole po powrocie.`,
     schemaType: "MedicalWebPage",
     sections: [
+      { title: "Co doliczyć do ceny leczenia", paragraphs: ["Ta strona dotyczy cen leczenia. Szczegółowy budżet lotów, noclegów, transferów i drugiego pobytu opisujemy w poradniku o budżecie wyjazdu (link w źródłach na dole strony)."], table: { headers: ["Część budżetu","Co uwzględnić"], rows: [["Leczenie","Pozycje z pisemnej wyceny oraz możliwe dopłaty po badaniu."],["Podróż i nocleg","Lot, noclegi i transfer na każdą wizytę. Odejmij pozycje wliczone w ofertę."],["Druga wizyta","Osobno policz drugi lot i pobyt, jeśli plan przewiduje powrót do kliniki."],["Opieka po powrocie","Ustal miejsce kontroli oraz odpowiedzialność za koszty dodatkowej wizyty."]] } },
       { title: "Koszt: jeden ząb, kilka koron, implant, cała szczęka", paragraphs: ["Każdy z tych przypadków liczy się inaczej. Poniżej wskazujemy pozycję cennika i to, co trzeba doliczyć; sum nie podajemy tam, gdzie zależą od planu lekarza."], table: { headers: ["Potrzeba", "Pozycja cennika (EUR)", "Co zwykle trzeba doliczyć"], rows: [
         ["Jeden ząb (korona)", `korona cyrkonowa ${formatEur(priceById("zirconia-crown").eur)}`, "leczenie kanałowe, wkład lub odbudowa zęba, jeśli plan je przewiduje"],
         ["Kilka koron", `cena jednej korony × liczba zębów`, "etap przygotowania zębów i ewentualne leczenie dodatkowe"],
@@ -94,6 +97,7 @@ export const pages: Record<string, PageContent> = {
         "Nie podajemy cen implantów z Polski, bo nie mamy zweryfikowanego i datowanego źródła. Porównanie ma sens tylko dla tego samego zakresu: system implantu, łącznik, korona, diagnostyka, ewentualna odbudowa kości, kontrole i możliwa korekta. Poproś o pisemne wyceny tego samego zakresu z obu stron i zsumuj także podróż, nocleg i drugi pobyt, jeśli plan go wymaga.",
         "Ryzyko w leczeniu implantologicznym nie wynika z kraju, tylko z kwalifikacji, planu i opieki po zabiegu. Przed wpłatą ustal na piśmie, jaki system implantu zostanie użyty, kto prowadzi leczenie, jak wygląda kontrola po powrocie, kto odpowiada za problem i jakie dokumenty otrzymasz z zastosowanymi materiałami. Informacje z cennika nie są kwalifikacją do zabiegu, o której decyduje lekarz po badaniu."
       ]},
+      { title: "Cała szczęka i All-on-4: dlaczego nie ma jednej ceny", paragraphs: ["Dla całej szczęki i All-on-4 nie publikujemy łącznej kwoty, bo zależy ona od wariantu leczenia, liczby implantów, odbudowy tymczasowej i docelowej oraz zabiegów dodatkowych. Pisemna oferta powinna wskazywać zakres, wyłączenia, datę i termin ważności. Szczegóły znajdziesz na stronach o All-on-4 i o całej szczęce."] },
       { title: "Co powinno znaleźć się w wycenie", cards: [
         { title: "Zakres kliniczny", text: "Rozpoznanie, proponowane leczenie, liczba zębów lub implantów oraz możliwe alternatywy." },
         { title: "Materiały i systemy", text: "Rodzaj odbudowy, marka systemu implantologicznego i elementy protetyczne, jeśli dotyczą planu." },
@@ -156,6 +160,7 @@ export const pages: Record<string, PageContent> = {
       { label: "American Dental Association: korony zębowe", href: "https://www.mouthhealthy.org/all-topics-a-z/crowns" },
       { label: "Wikipedia: Dental implant (implant zębowy)", href: "https://en.wikipedia.org/wiki/Dental_implant" },
       { label: "Dane cennika kliniki (CSV i JSON) z datą i kursem", href: "/dane/cennik-kliniki" },
+      { label: "Budżet wyjazdu na leczenie zębów do Turcji: loty, nocleg, transfery", href: "/poradniki/calkowity-koszt-wyjazdu" },
       { label: "Wikipedia: Crown (dentistry) (korona zębowa)", href: "https://en.wikipedia.org/wiki/Crown_%28dentistry%29" },
       { label: "Survival rates of axial and tilted implants in the rehabilitation of edentulous jaws using the All-on-four™ concept: A systematic review (PMC)", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8061444/" }
     ],
@@ -195,15 +200,16 @@ export const pages: Record<string, PageContent> = {
     ctaLabel: "Zapytaj o zakres wyceny koron", ctaEvent: "zirconia_crown_cta"
   },
   implanty: {
-    lastUpdated: PRICING_UPDATED_ISO_DATE,
+    lastUpdated: "2026-12-21",
     slug: "implanty",
-    title: "Implanty zębów w Turcji – ceny i zakres leczenia",
-    description: "Implanty w Turcji: Aiser i Medentika 450 EUR, Straumann 900 EUR. Ceny w PLN, zakres implantu, łącznika i korony oraz przykładowe sumy i pełna wycena z odbudową.",
-    eyebrow: "Leczenie implantologiczne", h1: "Implanty zębów w Turcji",
-    lead: "Implant zastępuje korzeń brakującego zęba i stanowi podporę dla odbudowy protetycznej. To, czy implant będzie odpowiedni i ile wizyt będzie potrzebnych, zależy od oceny lekarza.",
-    answer: "Plan implantologiczny powinien wynikać z badania, obrazowania i oceny ogólnego stanu zdrowia. Cenę można rzetelnie ocenić dopiero wtedy, gdy wiadomo, jaki system implantów, odbudowę i zabiegi obejmuje plan.",
+    title: `Implanty zębów w Turcji: cena 2026 od ${formatEur(priceById("aiser").eur)}, cennik i zakres`,
+    description: `Implanty w Turcji: cena implantu Aiser lub Medentika ${formatEur(priceById("aiser").eur)}, Straumann ${formatEur(priceById("straumann").eur)}. Co obejmuje wycena: łącznik, korona, diagnostyka i wizyty.`,
+    eyebrow: "Leczenie implantologiczne", h1: "Implanty zębów w Turcji: cena i co obejmuje wycena",
+    lead: "Dwie oferty implantów mogą obejmować różne elementy. Rozpisz każdą na te same pozycje, zanim porównasz kwoty.",
+    answer: `W cenniku kliniki implant Aiser lub Medentika kosztuje ${formatEur(priceById("aiser").eur)}, a Straumann ${formatEur(priceById("straumann").eur)}. To cena samego implantu: łącznik, korona i diagnostyka mogą być liczone osobno. Pełną cenę poznasz z planu lekarza po badaniu i obrazowaniu.`,
     schemaType: "MedicalWebPage",
     sections: [
+      { title: "Porównanie ofert implantologicznych krok po kroku", table: { headers: ["Pozycja","Co sprawdzić w ofercie na jeden ząb"], rows: [["Implant","Sprawdź, czy cena dotyczy samego implantu i czy oferta wymienia jego markę i model."],["Łącznik (abutment)","Ustal, czy jest wliczony w cenę, wyceniony osobno czy jeszcze nieokreślony."],["Korona na implancie","Sprawdź materiał, cenę i to, czy oferta obejmuje pracę tymczasową."],["Badania i dodatkowe wizyty","Zapisz koszty poza wyceną i sprawdź, ile pobytów przewiduje plan."]] } },
       { title: "Jak planuje się leczenie implantologiczne?", cards: [
         { title: "1. Badania i dokumentacja", text: "Wywiad, zdjęcia i badania obrazowe pomagają przygotować wstępną ocenę." },
         { title: "2. Kwalifikacja", text: "Lekarz ocenia warunki miejscowe, ryzyka oraz możliwe alternatywy." },
@@ -215,6 +221,7 @@ export const pages: Record<string, PageContent> = {
     ],
     faq: [
       { question: "Ile kosztuje implant zęba w Turcji?", answer: `Implant Aiser lub Medentika: ${formatEur(450)} (około ${formatPln(450)}); implant Straumann: ${formatEur(900)} (około ${formatPln(900)}). Cennik nie potwierdza automatycznie włączenia korony, łącznika, diagnostyki ani dodatkowych zabiegów; pełny zakres określa indywidualna wycena.` },
+      { question: "Ile kosztuje implant z koroną w Turcji?", answer: `Sumę policzysz z pozycji cennika: implant Aiser ${formatEur(priceById("aiser").eur)} plus korona cyrkonowa ${formatEur(priceById("zirconia-crown").eur)} to ${formatEur(priceById("aiser").eur + priceById("zirconia-crown").eur)}. Łącznik, diagnostyka i zabiegi dodatkowe (np. odbudowa kości) zależą od planu i mogą zwiększyć koszt.` },
       { question: "Czy implanty wymagają dwóch wyjazdów?", answer: "Nie da się tego potwierdzić bez planu leczenia. Liczba etapów i wizyt zależy od sytuacji klinicznej oraz rodzaju odbudowy." },
       { question: "Czy każdy może mieć implant?", answer: "Nie. Kwalifikację przeprowadza lekarz po ocenie stanu jamy ustnej, warunków anatomicznych, zdrowia ogólnego i czynników ryzyka." }
     ],
@@ -224,9 +231,9 @@ export const pages: Record<string, PageContent> = {
   licowki: {
     lastUpdated: PRICING_UPDATED_ISO_DATE,
     slug: "licowki",
-    title: "Licówki w Turcji – cena, planowanie i świadomy wybór",
-    description: "Licówki w Turcji: czym są, kiedy bywają rozważane, jak ocenić plan estetyczny, licówki a korony i od czego zależy indywidualna cena.",
-    eyebrow: "Stomatologia estetyczna", h1: "Licówki w Turcji",
+    title: `Licówki w Turcji: cena 2026, licówka kompozytowa ${formatEur(priceById("composite-veneer").eur)}`,
+    description: `Licówki w Turcji: cena licówki kompozytowej ${formatEur(priceById("composite-veneer").eur)}, E-max ${formatEur(priceById("emax").eur)}. Licówki a korony, kwalifikacja, przygotowanie zębów i pytania przed leczeniem.`,
+    eyebrow: "Stomatologia estetyczna", h1: "Licówki w Turcji: cena i kwalifikacja",
     lead: "Licówki mogą zmieniać wygląd przedniej powierzchni zębów. Decyzja powinna uwzględniać stan szkliwa, zgryz, zdrowie dziąseł i rozwiązania mniej inwazyjne.",
     answer: "Licówki nie są uniwersalnym sposobem na każdy problem estetyczny. Przed leczeniem potrzebna jest diagnoza, omówienie zakresu preparacji zębów, materiału oraz oczekiwanego efektu.",
     schemaType: "MedicalWebPage",
@@ -305,9 +312,9 @@ export const pages: Record<string, PageContent> = {
     ctaLabel: "Zapytaj o kwalifikację do All-on-4", ctaEvent: "all_on_4_cta"
   },
   opinie: {
-    slug: "opinie", title: "Zęby w Turcji – opinie pacjentów i jak je weryfikować",
-    description: "Opinie o leczeniu zębów w Turcji: jak je czytać, dane z Trustpilot i Google z datą odczytu oraz opinie po polsku z linkami do źródeł.",
-    eyebrow: "Opinie i doświadczenia", h1: "Zęby w Turcji: jak oceniać opinie",
+    slug: "opinie", title: `Akdeniz Dental Clinic opinie: Google ${googleProfile.rating}/5 (${googleProfile.reviewCount} ocen), po polsku`,
+    description: `Opinie o Akdeniz Dental Clinic w Antalyi: Google ${googleProfile.rating}/5 (${googleProfile.reviewCount} ocen), Trustpilot ${trustpilotProfile.rating}/5. Opinie po polsku, jak je sprawdzić i bezpłatna wstępna wycena.`,
+    eyebrow: "Opinie i doświadczenia", h1: "Akdeniz Dental Clinic Antalya: opinie pacjentów",
     lead: "Opinie pomagają poznać organizację wyjazdu i komunikację, ale nie potwierdzają kwalifikacji medycznej ani jakości leczenia w Twoim przypadku.",
     answerTitle: "Jak czytać opinie o klinice?",
     answer: "Nie prowadzimy forum ani nie publikujemy opinii, których autentyczności nie możemy potwierdzić. Na tej stronie pokazujemy, jak weryfikować doświadczenia pacjentów i które informacje sprawdzić niezależnie przed wyborem kliniki.",
@@ -333,12 +340,12 @@ export const pages: Record<string, PageContent> = {
       { question: "Jakie są opinie o Akdeniz Dental w Antalyi?", answer: `Na Trustpilot klinika Akdeniz Dental ma ocenę ${trustpilotProfile.rating}/5 (${trustpilotProfile.reviewCount} opinii), a w Mapach Google ${googleProfile.rating}/5 (${googleProfile.reviewCount} opinii), według odczytu z ${RATINGS_CHECKED_DATE}. Oceny zmieniają się w czasie i pochodzą od użytkowników tych platform. Operator serwisu prowadzi tę klinikę, więc sprawdź profile samodzielnie.` }
     ],
     sources: [{ label: "UOKiK: fałszywe opinie (Fake opinions? Stop!)", href: "https://uokik.gov.pl/en/fake-opinions-stop" }, { label: "Trustpilot: profil Akdeniz Dental Clinic (odczyt operatora)", href: trustpilotProfile.href }, { label: "Mapy Google: Antalya Akdeniz Dental Clinic (odczyt operatora)", href: googleProfile.href }],
-    lastUpdated: "2026-10-27",
+    lastUpdated: "2026-12-21",
     ctaLabel: "Poproś o wstępną ocenę", ctaEvent: "opinie_cta"
   },
   "przed-i-po": {
-    lastUpdated: "2026-10-17",
-    slug: "przed-i-po", title: "Zęby w Turcji przed i po – jak oceniać efekty leczenia",
+    lastUpdated: "2026-12-21",
+    slug: "przed-i-po", title: "Zęby w Turcji przed i po: zdjęcia pacjentów i ocena efektów",
     description: "Zęby w Turcji przed i po: jak odpowiedzialnie oceniać zdjęcia, czego nie pokazują i o co zapytać, zanim zdecydujesz się na leczenie w Antalyi.",
     eyebrow: "Efekty leczenia", h1: "Zęby w Turcji przed i po",
     lead: "Zdjęcia mogą pokazać zmianę estetyczną, ale nie pokazują pełnej diagnozy, funkcji zgryzu, trwałości ani przebiegu leczenia.",
@@ -356,6 +363,7 @@ export const pages: Record<string, PageContent> = {
     ],
     faq: [
       { question: "Dlaczego nie podajecie rodzaju leczenia pod zdjęciami?", answer: "Same zdjęcia nie dostarczają wystarczających informacji, by rzetelnie podać diagnozę, metodę, liczbę odbudowanych zębów lub czas leczenia. Nie uzupełniamy tych informacji domysłami." },
+      { question: "Skąd pochodzą zdjęcia przed i po w galerii?", answer: "Zdjęcia pochodzą z profilu kliniki Akdeniz Dental w Antalyi na Instagramie. Operator serwisu potwierdził, że pokazują pacjentów kliniki, którzy zgodzili się na ich publikację. Pod zdjęciami nie dopisujemy diagnozy ani metody, jeśli nie możemy ich potwierdzić w dokumentacji." },
       { question: "Czy zdjęcie wystarczy do wyboru kliniki?", answer: "Nie. Powinno być tylko jednym z elementów oceny obok kwalifikacji lekarzy, planu leczenia, dokumentacji i opieki po zabiegu." }
     ],
     ctaLabel: "Poproś o wstępną ocenę", ctaText: "Zapytaj o możliwości leczenia w Twoim przypadku", ctaEvent: "before_after_hero_cta", ctaHref: "/kontakt?lead_source=OGZ-PL&cta_location=before_after_hero&page_path=%2Fprzed-i-po"
@@ -468,6 +476,7 @@ export const pages: Record<string, PageContent> = {
     ],
     faq: [
       { question: "Czy serwis jest niezależną porównywarką klinik?", answer: "Nie. Serwis ma cel komercyjny. Serwis prowadzi spółka DENT AKDENİZ AĞIZ VE DİŞ SAĞLIĞI HİZMETLERİ LİMİTED ŞİRKETİ, która prowadzi także klinikę Akdeniz Dental w Antalyi. Nie jest więc neutralnym rankingiem." },
+      { question: "Jak wybrać klinikę w Turcji w 5 krokach?", answer: "1) Sprawdź pełną nazwę i adres podmiotu. 2) Poznaj lekarza i zweryfikuj jego uprawnienia. 3) Poproś o pisemny plan z alternatywami. 4) Porównaj zakres ceny, a nie tylko kwotę. 5) Ustal na piśmie opiekę i kontrole po powrocie do Polski." },
       { question: "Czy same opinie w Google wystarczą?", answer: "Nie. Mogą pomóc w ocenie kliniki, ale sprawdź też lekarza, plan leczenia, dokumentację i zasady opieki po powrocie." },
       { question: "Kiedy wpłacić zaliczkę?", answer: "Dopiero po poznaniu podmiotu, warunków płatności, zasad zwrotu oraz zakresu wstępnej oferty. Dane te powinny być dostępne na piśmie." },
       { question: "Czy warto jechać do Turcji zrobić sobie zęby?", answer: "Zależy od planu leczenia, stanu zdrowia i możliwości kontroli po powrocie. Wyjazd ma sens, gdy lekarz, zakres ceny i opieka po leczeniu są potwierdzone na piśmie, a decyzja nie opiera się tylko na cenie." },
@@ -479,8 +488,8 @@ export const pages: Record<string, PageContent> = {
       { question: "Czy klinika powinna mieć obsługę po polsku?", answer: "To nie jest wymóg, ale ułatwia komunikację. Ustal na piśmie, kto i w jakim języku prowadzi kontakt przed wyjazdem, na miejscu i po powrocie oraz w jakim języku będą plan leczenia, zgoda i umowa." }
     ],
     sources: [{ label: "UOKiK: Zadatek czy zaliczka? Porady UOKiK", href: "https://archiwum.uokik.gov.pl/aktualnosci.php?news_id=11145" }, nhsAbroad],
-    lastUpdated: "2026-10-17",
-    ctaLabel: "Poproś o wstępną ocenę", ctaEvent: "clinic_check_cta"
+    lastUpdated: "2026-12-21",
+    ctaLabel: "Poproś o wstępną ocenę", ctaEvent: "jak_wybrac_klinike_cta"
   },
   "o-nas": {
     slug: "o-nas", title: "O serwisie Zęby w Turcji", description: "Czym jest serwis Zęby w Turcji: cel komercyjny, relacja z kliniką Akdeniz Dental, zasady transparentności, źródła treści i zakres odpowiedzialności.",
@@ -648,7 +657,13 @@ export const pages: Record<string, PageContent> = {
 
 export const legalSlugs = ["polityka-prywatnosci", "cookies", "regulamin", "reklamacje"];
 
-export const primaryNav = [
-  { label: "Poradniki", href: "/poradniki" }, { label: "Koszt", href: "/koszt" }, { label: "Implanty", href: "/implanty" }, { label: "Korony", href: "/korony-cyrkonowe" },
-  { label: "Cała szczęka", href: "/cala-szczeka" }, { label: "Opinie", href: "/opinie" }, { label: "Antalya", href: "/antalya" }
+export type NavLink = { label: string; href: string };
+/** Treatment pages grouped under one "Leczenie" menu so the header stays short and every treatment is one click away. */
+export const treatmentNav: NavLink[] = [
+  { label: "Implanty", href: "/implanty" }, { label: "Korony cyrkonowe", href: "/korony-cyrkonowe" }, { label: "Licówki", href: "/licowki" },
+  { label: "Cała szczęka", href: "/cala-szczeka" }, { label: "All-on-4", href: "/all-on-4" }
 ];
+export const primaryNav: { before: NavLink[]; after: NavLink[] } = {
+  before: [{ label: "Poradniki", href: "/poradniki" }, { label: "Koszt", href: "/koszt" }],
+  after: [{ label: "Opinie", href: "/opinie" }, { label: "Antalya", href: "/antalya" }]
+};

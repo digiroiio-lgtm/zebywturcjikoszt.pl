@@ -37,6 +37,7 @@ const sitemapPaths = new Set(sitemapUrls.map((url) => normalisePath(new URL(url)
 const sitemapOrigin = sitemapUrls[0] ? new URL(sitemapUrls[0]).origin : null;
 const canonicalOwners = new Map();
 const titleOwners = new Map();
+const descriptionOwners = new Map();
 
 if (!sitemapOrigin) fail("Sitemap has no absolute URLs.");
 if (!robots.includes("Sitemap:")) fail("robots.txt does not advertise the sitemap.");
@@ -102,6 +103,20 @@ for (const [route, file] of routeFiles) {
   if (!noindex && !sourcesExempt && !html.includes("Źródła i podstawa informacji")) fail(`${route}: missing visible source list.`);
   if (descriptions.length !== 1 || !descriptions[0].trim()) fail(`${route}: expected one non-empty meta description.`);
   if (canonicals.length !== 1) fail(`${route}: expected exactly one canonical.`);
+  if (!noindex) {
+    // Every indexable page names its own language and x-default (lib/seo.ts alternatesFor) and keeps og:locale (OG_BASE).
+    const canonicalHref = canonicals[0] ?? "";
+    const alternates = [...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/g)].map((m) => ({ lang: m[1], href: m[2] }));
+    const expectedLang = route === "/uk" || route.startsWith("/uk/") ? "pl-GB" : "pl-PL";
+    if (!alternates.some((a) => a.lang === expectedLang && a.href === canonicalHref)) fail(`${route}: missing self-referencing hreflang ${expectedLang}.`);
+    if (!alternates.some((a) => a.lang === "x-default" && a.href === canonicalHref)) fail(`${route}: missing x-default hreflang.`);
+    if (!/<meta property="og:locale" content="pl_PL"/.test(html)) fail(`${route}: missing og:locale pl_PL.`);
+    if (descriptions[0]) {
+      const owner = descriptionOwners.get(descriptions[0]);
+      if (owner) fail(`${route}: meta description duplicates ${owner}.`);
+      descriptionOwners.set(descriptions[0], route);
+    }
+  }
   if (!/<meta property="og:image" content="[^"]+"/.test(html)) fail(`${route}: missing og:image.`);
   if (!/<meta name="twitter:card" content="summary_large_image"/.test(html)) fail(`${route}: twitter:card is not summary_large_image.`);
   if (!/<link rel="icon"/.test(html)) fail(`${route}: missing favicon link.`);

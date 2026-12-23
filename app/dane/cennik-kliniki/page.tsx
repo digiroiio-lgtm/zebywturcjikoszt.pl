@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CommercialNote } from "@/components/commercial-note";
 import { SourceList } from "@/components/source-list";
+import { TrustLeadCta } from "@/components/trust-lead-cta";
 import { EntitySchema } from "@/components/entity-schema";
 import { CLINIC_ID, CLINIC_NAME, CLINIC_URL } from "@/lib/clinic-profiles";
 import { DATASET_PATH, priceRows } from "@/lib/price-dataset";
 import { EUR_PLN_RATE, EUR_PLN_RATE_TIMESTAMP, PRICING_UPDATED_DATE, PRICING_UPDATED_ISO_DATE, formatEur, formatPln } from "@/lib/pricing";
-import { breadcrumbList, ogImagesFor, twitterImagesFor } from "@/lib/seo";
+import { breadcrumbList, ogImagesFor, twitterImagesFor, alternatesFor, OG_BASE } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const rows = priceRows();
 const title = "Cennik kliniki Akdeniz Dental: dane CSV i JSON";
 const description = `Cennik kliniki Akdeniz Dental w Antalyi: ${rows.length} pozycji w EUR z przeliczeniem na PLN, datą cennika i kursem. Pobierz CSV lub JSON i cytuj ze źródłem.`;
 export const metadata: Metadata = {
-  title: { absolute: title }, description, alternates: { canonical: DATASET_PATH, languages: { "pl-PL": DATASET_PATH } },
-  openGraph: { title, description, url: DATASET_PATH, type: "website", images: ogImagesFor("dane/cennik-kliniki", title) },
+  title: { absolute: title }, description, alternates: alternatesFor(DATASET_PATH),
+  openGraph: { ...OG_BASE, title, description, url: DATASET_PATH, type: "website", images: ogImagesFor("dane/cennik-kliniki", title) },
   twitter: { title, description, card: "summary_large_image", images: twitterImagesFor("dane/cennik-kliniki") }
 };
 
@@ -59,6 +60,7 @@ export default function PriceDatasetPage() {
         <tbody>{rows.map((row) => <tr key={row.id}><td>{row.label}</td><td>{formatEur(row.eur)}</td><td>{formatPln(row.eur)}</td></tr>)}</tbody></table></div>
       <p>Opis pozycji, przykładowe sumy i wyjaśnienie, czego cena nie obejmuje, znajdziesz na stronie <Link className="text-link" href="/koszt#cennik">koszt leczenia zębów w Turcji</Link>.</p>
     </section>
+    <TrustLeadCta location="price_dataset" title="Ile może kosztować Twoje leczenie?" text="Ceny w tabeli dotyczą pojedynczych pozycji. Opisz swoje potrzeby, a przygotujemy wstępną wycenę całego planu." />
     <SourceList intro="Cennik pochodzi od kliniki; poniżej strony, które go opisują i wyjaśniają zakres." sources={[{ label: "Koszt leczenia zębów w Turcji: cennik, przykładowe sumy i zakres ceny", href: "/koszt#cennik" }, { label: "Metodologia: jak zbieramy, sprawdzamy i oznaczamy informacje", href: "/metodologia" }, { label: "Akdeniz Dental: oficjalna strona kliniki", href: "https://akdenizdental.com" }]} />
     <EntitySchema /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
   </main>;

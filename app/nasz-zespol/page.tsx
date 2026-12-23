@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CommercialNote } from "@/components/commercial-note";
 import { SourceList } from "@/components/source-list";
 import { CLINIC_ID } from "@/lib/clinic-profiles";
-import { breadcrumbList, ogImagesFor, twitterImagesFor } from "@/lib/seo";
+import { breadcrumbList, ogImagesFor, twitterImagesFor, alternatesFor, OG_BASE } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { publishedTeamImages, supportRoles } from "@/lib/support-team";
 import { EntitySchema } from "@/components/entity-schema";
@@ -13,8 +13,8 @@ import { EntitySchema } from "@/components/entity-schema";
 const title = "Nasz zespół w Antalyi | Akdeniz Dental";
 const description = "Poznaj osoby wspierające pacjentów Akdeniz Dental w Antalyi: koordynację leczenia, kontakt z pacjentem, asystę stomatologiczną, laboratorium i organizację transferów.";
 export const metadata: Metadata = {
-  title: { absolute: title }, description, alternates: { canonical: "/nasz-zespol", languages: { "pl-PL": "/nasz-zespol" } },
-  openGraph: { title, description, url: "/nasz-zespol", type: "website", images: ogImagesFor("nasz-zespol", title) },
+  title: { absolute: title }, description, alternates: alternatesFor("/nasz-zespol"),
+  openGraph: { ...OG_BASE, title, description, url: "/nasz-zespol", type: "website", images: ogImagesFor("nasz-zespol", title) },
   twitter: { title, description, card: "summary_large_image", images: twitterImagesFor("nasz-zespol") },
 };
 

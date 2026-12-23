@@ -7,14 +7,14 @@ import { EntitySchema } from "@/components/entity-schema";
 import { CITATION_KIT_UPDATED, clinicDescriptions, clinicFacts, officialBranch, officialRecord } from "@/lib/clinic-facts";
 import { DIRECTORY_KIND_LABEL, verifiedListings } from "@/lib/directory-listings";
 import { CLINIC_ID } from "@/lib/clinic-profiles";
-import { breadcrumbList, ogImagesFor, twitterImagesFor } from "@/lib/seo";
+import { breadcrumbList, ogImagesFor, twitterImagesFor, alternatesFor, OG_BASE } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 const title = "Dane kliniki Akdeniz Dental do katalogów i redakcji";
 const description = "Nazwa, adres, telefon, godziny, języki i gotowe opisy kliniki Akdeniz Dental w Antalyi do wpisów w katalogach i publikacji. Te same dane w formacie JSON.";
 export const metadata: Metadata = {
-  title: { absolute: title }, description, alternates: { canonical: "/dane-kliniki", languages: { "pl-PL": "/dane-kliniki" } },
-  openGraph: { title, description, url: "/dane-kliniki", type: "website", images: ogImagesFor("dane-kliniki", title) },
+  title: { absolute: title }, description, alternates: alternatesFor("/dane-kliniki"),
+  openGraph: { ...OG_BASE, title, description, url: "/dane-kliniki", type: "website", images: ogImagesFor("dane-kliniki", title) },
   twitter: { title, description, card: "summary_large_image", images: twitterImagesFor("dane-kliniki") }
 };
 
