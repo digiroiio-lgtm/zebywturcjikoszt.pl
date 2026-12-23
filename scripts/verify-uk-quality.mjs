@@ -53,7 +53,8 @@ for (const page of pages) {
     assert(pages.find((p) => p.slug === 'uk').main.includes(`href="/${slug}"`), `${slug}: not linked from the /uk hub`);
   }
   const hreflang = [...page.raw.matchAll(/<link[^>]*hreflang="([^"]+)"[^>]*>/gi)].map((m) => m[1]);
-  assert(hreflang.length === 1 && hreflang[0] === 'pl-GB', `${slug}: expected one self-referencing pl-GB hreflang, found ${hreflang.join(',') || 'none'}`);
+  // pl-GB plus x-default, both self-referencing (lib/seo.ts alternatesFor; scripts/verify-geo.mjs checks they point to the page's own URL).
+  assert(hreflang.length === 2 && hreflang.includes('pl-GB') && hreflang.includes('x-default'), `${slug}: expected self-referencing pl-GB and x-default hreflang, found ${hreflang.join(',') || 'none'}`);
   report.push(`${slug}: ${page.words.length} words, ${h2.length} h2, ${contextual.size} links`);
 }
 for (let i = 0; i < pages.length; i += 1) for (let j = i + 1; j < pages.length; j += 1) {

@@ -15,6 +15,12 @@ export const AI_TEXT_HEADERS = {
 
 export const OG_IMAGES = [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Zęby w Turcji – ceny i leczenie w Antalyi" }];
 export const TWITTER_IMAGES = ["/twitter-image"];
+/** Open Graph fields every page shares; spread into each page's openGraph so a page-level object never drops them (Next.js replaces nested metadata objects). */
+export const OG_BASE = { locale: "pl_PL", siteName: "Zęby w Turcji" } as const;
+/** Language of a route: UK-targeted Polish pages are pl-GB, the rest pl-PL. */
+export const hreflangFor = (path: string) => (path === "/uk" || path.startsWith("/uk/") ? "pl-GB" : "pl-PL");
+/** Self-referencing canonical plus hreflang for the page's language and x-default (single-language site: no reciprocal alternates exist). */
+export const alternatesFor = (path: string) => ({ canonical: path, languages: { [hreflangFor(path)]: path, "x-default": path } });
 /** Page-specific social card (app/og/[...slug]/route.tsx). */
 export const ogImagesFor = (slug: string, alt: string) => [{ url: `/og/${slug}`, width: 1200, height: 630, alt }];
 export const twitterImagesFor = (slug: string) => [`/og/${slug}`];
@@ -27,14 +33,13 @@ export function buildMetadata(page: PageContent): Metadata {
     title: page.title.length > 45 ? { absolute: page.title } : page.title,
     description: page.description,
     // Single-language site: only a self-referencing hreflang (UK-targeted Polish pages are pl-GB, the rest pl-PL); no reciprocal alternates exist.
-    alternates: { canonical: url, ...(page.noindex ? {} : { languages: { [page.slug === "uk" || page.slug.startsWith("uk/") ? "pl-GB" : "pl-PL"]: url } }) },
+    alternates: page.noindex ? { canonical: url } : alternatesFor(url),
     robots: page.noindex ? { index: false, follow: true } : indexableRobots,
     openGraph: {
       title: page.title,
       description: page.description,
       url,
-      locale: "pl_PL",
-      siteName: "Zęby w Turcji",
+      ...OG_BASE,
       images: pageOgImages,
       ...(isArticle
         ? { type: "article" as const, publishedTime: page.published ?? PUBLISHED_ISO_DATE, modifiedTime: page.lastUpdated ?? UPDATED_ISO_DATE }
