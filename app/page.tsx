@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { TrackedLink } from "@/components/tracked-link";
@@ -47,7 +48,7 @@ const processSteps = [
 export const metadata: Metadata = {
   title: { absolute: "Leczenie zębów w Turcji – Ceny, implanty i korony" },
   description: "Leczenie zębów w Turcji dla pacjentów z Polski: ceny, implanty, korony i licówki oraz organizacja wyjazdu do Antalyi. Klinika operatora: Akdeniz Dental.",
-  alternates: { canonical: "/", languages: { "pl-PL": "/" } }
+  alternates: alternatesFor("/")
 };
 
 import { PriceHighlights } from "@/components/price-list";

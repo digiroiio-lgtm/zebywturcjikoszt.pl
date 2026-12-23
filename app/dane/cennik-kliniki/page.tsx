@@ -7,15 +7,15 @@ import { EntitySchema } from "@/components/entity-schema";
 import { CLINIC_ID } from "@/lib/clinic-profiles";
 import { DATASET_PATH, priceRows } from "@/lib/price-dataset";
 import { EUR_PLN_RATE, EUR_PLN_RATE_TIMESTAMP, PRICING_UPDATED_DATE, PRICING_UPDATED_ISO_DATE, formatEur, formatPln } from "@/lib/pricing";
-import { breadcrumbList, ogImagesFor, twitterImagesFor } from "@/lib/seo";
+import { breadcrumbList, ogImagesFor, twitterImagesFor, alternatesFor, OG_BASE } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 const rows = priceRows();
 const title = "Cennik kliniki Akdeniz Dental: dane CSV i JSON";
 const description = `Cennik kliniki Akdeniz Dental w Antalyi: ${rows.length} pozycji w EUR z przeliczeniem na PLN, datą cennika i kursem. Pobierz CSV lub JSON i cytuj ze źródłem.`;
 export const metadata: Metadata = {
-  title: { absolute: title }, description, alternates: { canonical: DATASET_PATH, languages: { "pl-PL": DATASET_PATH } },
-  openGraph: { title, description, url: DATASET_PATH, type: "website", images: ogImagesFor("dane/cennik-kliniki", title) },
+  title: { absolute: title }, description, alternates: alternatesFor(DATASET_PATH),
+  openGraph: { ...OG_BASE, title, description, url: DATASET_PATH, type: "website", images: ogImagesFor("dane/cennik-kliniki", title) },
   twitter: { title, description, card: "summary_large_image", images: twitterImagesFor("dane/cennik-kliniki") }
 };
 

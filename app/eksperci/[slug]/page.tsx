@@ -8,7 +8,7 @@ import { SITE_URL, UPDATED_ISO_DATE, pages } from "@/lib/site";
 import { SourceList } from "@/components/source-list";
 import { reviewedPagesBy } from "@/lib/medical-review";
 import { CLINIC_ID } from "@/lib/clinic-profiles";
-import { ogImagesFor, twitterImagesFor, breadcrumbList } from "@/lib/seo";
+import { ogImagesFor, twitterImagesFor, breadcrumbList, alternatesFor, OG_BASE } from "@/lib/seo";
 import { CommercialNote } from "@/components/commercial-note";
 import { TrustLeadCta } from "@/components/trust-lead-cta";
 import { EntitySchema } from "@/components/entity-schema";
@@ -17,7 +17,7 @@ export function generateStaticParams() { return verifiedExperts.map(({ slug }) =
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const expert = verifiedExperts.find((item) => item.slug === slug);
-  return expert ? { title: `${expert.name} – recenzent medyczny`, description: `Profil recenzenta medycznego serwisu: ${expert.name}, dentysta i właściciel Akdeniz Dental w Antalyi. Biografia, źródła i status recenzji treści.`, openGraph: { images: ogImagesFor(`eksperci/${expert.slug}`, `Lek. dent. ${expert.name}`), title: `${expert.name} – recenzent medyczny`, description: expert.introduction ?? expert.biography, url: expert.profileUrl, type: "profile" }, twitter: { images: twitterImagesFor(`eksperci/${expert.slug}`), card: "summary_large_image", title: `${expert.name} – recenzent medyczny`, description: expert.introduction ?? expert.biography }, alternates: { canonical: expert.profileUrl, languages: { "pl-PL": expert.profileUrl } } } : {};
+  return expert ? { title: `${expert.name} – recenzent medyczny`, description: `Profil recenzenta medycznego serwisu: ${expert.name}, dentysta i właściciel Akdeniz Dental w Antalyi. Biografia, źródła i status recenzji treści.`, openGraph: { ...OG_BASE, images: ogImagesFor(`eksperci/${expert.slug}`, `Lek. dent. ${expert.name}`), title: `${expert.name} – recenzent medyczny`, description: expert.introduction ?? expert.biography, url: expert.profileUrl, type: "profile" }, twitter: { images: twitterImagesFor(`eksperci/${expert.slug}`), card: "summary_large_image", title: `${expert.name} – recenzent medyczny`, description: expert.introduction ?? expert.biography }, alternates: alternatesFor(expert.profileUrl) } : {};
 }
 export default async function ExpertProfile({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
