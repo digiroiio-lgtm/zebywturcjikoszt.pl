@@ -488,7 +488,7 @@ export const pages: Record<string, PageContent> = {
       { question: "Czy klinika powinna mieć obsługę po polsku?", answer: "To nie jest wymóg, ale ułatwia komunikację. Ustal na piśmie, kto i w jakim języku prowadzi kontakt przed wyjazdem, na miejscu i po powrocie oraz w jakim języku będą plan leczenia, zgoda i umowa." }
     ],
     sources: [{ label: "UOKiK: Zadatek czy zaliczka? Porady UOKiK", href: "https://archiwum.uokik.gov.pl/aktualnosci.php?news_id=11145" }, nhsAbroad],
-    lastUpdated: "2026-12-21",
+    lastUpdated: "2026-12-24",
     ctaLabel: "Poproś o wstępną ocenę", ctaEvent: "jak_wybrac_klinike_cta"
   },
   "o-nas": {
