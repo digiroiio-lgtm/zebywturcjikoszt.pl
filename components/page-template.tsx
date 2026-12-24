@@ -240,7 +240,8 @@ export function PageTemplate({ page, formEnabled, guide = false, section }: { pa
             {page.slug === "kontakt" && <OpeningHours />}
             {page.slug === "dokumenty-i-licencje" && <CredentialList credentials={clinicCredentials} />}
             {page.slug === "dokumenty-i-licencje" && <TrustLeadCta location="credentials_after_list" title="Dokumenty sprawdzone. Co dalej?" text="Zapytaj o wstępną wycenę leczenia w klinice, której wpis rejestrowy widzisz powyżej. Kontakt po polsku, bez zobowiązań." />}
-            {(page.slug === "opinie" || page.slug === "jak-wybrac-klinike") && <ClinicProfiles />}
+            {page.slug === "opinie" && <ClinicProfiles />}
+            {page.slug === "jak-wybrac-klinike" && <section className="content-section" aria-labelledby="clinic-reviews-pointer-title"><h2 id="clinic-reviews-pointer-title">Opinie o klinice operatora serwisu</h2><p>Oceny Akdeniz Dental Clinic w Mapach Google i na Trustpilot, wraz z datą odczytu i wskazówkami, jak je czytać, zebraliśmy na jednej stronie.</p><p><Link className="text-link" href="/opinie">Akdeniz Dental Clinic: opinie pacjentów</Link></p></section>}
             {page.slug === "opinie" && <PolishReviewsSection embedded />}
             {page.slug === "opinie" && <TrustLeadCta location="opinie_after_reviews" title="Sprawdziłeś opinie? Zapytaj o swój plan" text="Opisz po polsku, czego potrzebujesz. Odpowiemy z wstępną wyceną i kolejnymi krokami; ostateczny plan ustala lekarz po badaniu." />}
             {guide && <GuidePrices slug={page.slug} />}
